@@ -13,23 +13,13 @@ npm run dev
 
 Then open the address Vite prints (usually http://localhost:5173).
 
-## Run it with Docker
+## Deploy
 
-The image builds the site, then serves the static files with nginx on port 80.
-
-```bash
-docker build -t simple-gauge .
-docker run -d -p 8080:80 --name simple-gauge simple-gauge
-```
-
-Then open http://localhost:8080. To use another port, change the first number, for example `-p 3000:80`.
-
-### Deploy behind Caddy
-
-`compose.yaml` runs the container on the shared `web` Docker network as `simple-gauge`, without publishing any ports. The Caddy reverse proxy sends https://gauge.sunar.dev to it.
+The production build is served directly by the shared Caddy container at
+https://gauge.sunar.dev. Build or update it from `/home/sunar/apps/caddy`:
 
 ```bash
-docker compose up -d --build
+docker compose up -d --build caddy
 ```
 
 ## Using the component
