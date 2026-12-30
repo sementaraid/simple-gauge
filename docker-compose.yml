@@ -1,0 +1,21 @@
+name: gauge
+
+services:
+  gauge:
+    build: .
+    image: gauge:latest
+    container_name: gauge
+    restart: unless-stopped
+    networks:
+      - public-gauge
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  public-gauge:
+    external: true

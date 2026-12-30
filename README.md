@@ -15,11 +15,12 @@ Then open the address Vite prints (usually http://localhost:5173).
 
 ## Deploy
 
-The production build is served directly by the shared Caddy container at
-https://gauge.sunar.dev. Build or update it from `/home/sunar/apps/caddy`:
+The site runs in its own container behind the shared Caddy at
+https://gauge.sunar.dev. Update it from this directory on the server:
 
 ```bash
-docker compose up -d --build caddy
+git pull
+docker compose up -d --build
 ```
 
 ## Using the component
