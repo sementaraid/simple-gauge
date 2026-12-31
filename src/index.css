@@ -42,7 +42,8 @@ body {
   gap: 8px;
 }
 
-button {
+button,
+.button {
   font: inherit;
   padding: 8px 14px;
   border-radius: 8px;
@@ -50,6 +51,19 @@ button {
   background: transparent;
   color: inherit;
   cursor: pointer;
+  text-decoration: none;
+}
+
+button:focus-visible,
+.button:focus-visible {
+  outline: 2px solid #ff5a1f;
+  outline-offset: 2px;
+}
+
+h1 {
+  margin: 8px 0 0;
+  font-size: 28px;
+  text-align: center;
 }
 
 .hint {
